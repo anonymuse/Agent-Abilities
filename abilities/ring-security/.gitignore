@@ -1,0 +1,44 @@
+# Ring Security — state, media, and secrets never enter git.
+
+# Credentials and filled-in config (config.example.json is the only
+# config that belongs in the repo)
+data/
+config.json
+ring-state.json
+*.token
+.env
+.env.*
+!.env.example
+
+# Runtime state and derived data
+state/
+snapshots/
+clips/
+captures/
+reports/
+logs/
+audit.log
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Media
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.png
+!images/*.png
+
+# Staged upstream code and binaries (re-fetched by install.sh)
+app/
+bin/go2rtc
+node_modules/
+vendor/
+
+# Language/tooling noise
+__pycache__/
+*.pyc
+.venv/

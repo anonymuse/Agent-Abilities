@@ -1,34 +1,44 @@
-# If you prefer the allow list template instead of the deny list, see community template:
-# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-#
-# Binaries for programs and plugins
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
+# Agent Abilities — state, media, and secrets never enter git.
+# Each ability folder carries its own .gitignore too; this root file is
+# the backstop for the whole tree.
 
-# Test binary, built with `go test -c`
-*.test
-
-# Code coverage profiles and other test artifacts
-*.out
-coverage.html
-coverage.txt
-coverage.xml
-*.coverprofile
-profile.cov
-
-# Dependency directories (remove the comment below to include it)
-# vendor/
-
-# Go workspace file
-go.work
-go.work.sum
-
-# env file
+# Credentials and filled-in config (only *.example.* config is committed)
+**/data/
+**/config.json
+**/ring-state.json
+*.token
 .env
+.env.*
+!.env.example
+!**/config.example.json
 
-# Editor/IDE
-# .idea/
-# .vscode/
+# Runtime state and derived data
+**/state/
+**/snapshots/
+**/clips/
+**/captures/
+**/reports/
+**/logs/
+**/audit.log
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Media
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+
+# Staged upstream code, dependencies, and binaries
+**/app/
+**/bin/go2rtc
+node_modules/
+**/vendor/
+
+# Language/tooling noise
+__pycache__/
+*.pyc
+.venv/

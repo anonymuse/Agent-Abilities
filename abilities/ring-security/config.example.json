@@ -1,0 +1,104 @@
+{
+  "_comment": "Placeholder-only example. Copy to a private location outside git, replace every REPLACE_ME, keep mode 600. Never commit a filled-in copy. No real names, ids, addresses, or credentials belong in this file.",
+  "cameras": [
+    {
+      "adjacent_aliases": [
+        "cam-02"
+      ],
+      "alias": "cam-01",
+      "class": "wired_floodlight",
+      "ha_camera_entity": "camera.REPLACE_ME_ENTITY_ID",
+      "ha_last_recording_entity": "sensor.REPLACE_ME_ENTITY_ID"
+    },
+    {
+      "adjacent_aliases": [
+        "cam-01"
+      ],
+      "alias": "cam-02",
+      "class": "battery_spotlight",
+      "ha_camera_entity": "camera.REPLACE_ME_ENTITY_ID",
+      "ha_last_recording_entity": "sensor.REPLACE_ME_ENTITY_ID"
+    },
+    {
+      "adjacent_aliases": [],
+      "alias": "doorbell-01",
+      "class": "doorbell",
+      "ha_camera_entity": null,
+      "ha_ding_entity": "binary_sensor.REPLACE_ME_ENTITY_ID",
+      "ha_motion_entity": "binary_sensor.REPLACE_ME_ENTITY_ID"
+    }
+  ],
+  "detection": {
+    "classes": [
+      "person",
+      "car",
+      "truck",
+      "dog",
+      "cat",
+      "bicycle",
+      "motorcycle",
+      "bus"
+    ],
+    "clip_sample_fps": 1,
+    "dtype": "float32",
+    "model": "yolov5n",
+    "porch_zone_change_detection": "observe_only"
+  },
+  "disk": {
+    "eviction_start_gb": 100,
+    "hard_cap_gb": 120
+  },
+  "home_assistant": {
+    "base_url": "https://REPLACE_ME_HA_HOST:8123",
+    "read_only": true,
+    "token_env_var": "REPLACE_ME_ENV_VAR_NAME_HOLDING_HA_TOKEN"
+  },
+  "polling": {
+    "clip_history_poll_seconds": 120,
+    "hourly_request_budget": 600,
+    "jitter_fraction": 0.2,
+    "per_camera_backoff": "exponential",
+    "stills_interval_seconds_battery": 600,
+    "stills_interval_seconds_mains": 300
+  },
+  "retention_days": {
+    "tier0_audit": null,
+    "tier1_notable": 365,
+    "tier2_motion_clips": 60,
+    "tier3_hourly_heartbeat_stills": 180,
+    "tier3_unique_stills": 21
+  },
+  "ring_mqtt": {
+    "_status_note": "Optional Path B. Auth/discovery verified in the reference deployment; MQTT motion delivery broken where FCM egress is blocked. Do not rely on it for alerting until a controlled trigger test passes.",
+    "config_file": "data/config.json",
+    "enabled": false,
+    "go2rtc_pinned_version": "v1.9.14",
+    "ha_mqtt_discovery_consumed_by_ha": false,
+    "mqtt_broker": "mqtt://127.0.0.1:1883",
+    "pinned_version": "v5.9.3",
+    "rtsp_bind": "127.0.0.1",
+    "rtsp_port": 8554,
+    "state_file": "data/ring-state.json"
+  },
+  "shadow_alerting": {
+    "cooldown_minutes": 30,
+    "graduation": {
+      "max_would_push_per_day_average": 1,
+      "min_away_periods": 2,
+      "min_shadow_days": 14,
+      "requires_owner_signoff_on_zones_and_thresholds": true,
+      "unexplained_night_would_pushes_final_7_days": 0
+    },
+    "mode": "shadow_log_only",
+    "night_window_local": [
+      "23:00",
+      "05:00"
+    ],
+    "presence_threshold": 0.3
+  },
+  "stitching": {
+    "merge_gap_seconds_adjacent": 600,
+    "merge_gap_seconds_any_camera": 120
+  },
+  "storage_root": "REPLACE_ME_ABSOLUTE_PATH_TO_STATE_ROOT"
+}
